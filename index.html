@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Sanrio Social Hub</title>
+
+<style>
+    body {
+        font-family: 'Arial', sans-serif;
+        text-align: center;
+        margin: 0;
+        padding: 0;
+        background: var(--bg);
+        color: var(--text);
+        transition: 0.3s;
+    }
+
+    :root {
+        --bg: #fefaff;
+        --text: #444;
+        --card: #ffffff;
+        --accent: #add8ff;
+    }
+
+    /* THEME PRESETS */
+    .cinnamoroll {
+        --bg: #e7f7ff;
+        --text: #4b5b7c;
+        --card: #ffffff;
+        --accent: #a8d7ff;
+    }
+
+    .kuromi {
+        --bg: #1a1a1a;
+        --text: #ffcbf7;
+        --card: #2c2c2c;
+        --accent: #d36ad4;
+    }
+
+    .melody {
+        --bg: #ffe3ed;
+        --text: #c24579;
+        --card: #ffffff;
+        --accent: #ff8bb2;
+    }
+
+    .kerropi {
+        --bg: #e9ffe7;
+        --text: #2a5f2a;
+        --card: #ffffff;
+        --accent: #92e68a;
+    }
+
+    .pompompurin {
+        --bg: #fff4d0;
+        --text: #7a4a00;
+        --card: #fff7e2;
+        --accent: #ffde8a;
+    }
+
+    .hellokitty {
+        --bg: #fff5f7;
+        --text: #ff2a48;
+        --card: #ffffff;
+        --accent: #ffb4c9;
+    }
+
+    .pochacco {
+        --bg: #e9f8ff;
+        --text: #374b5c;
+        --card: #ffffff;
+        --accent: #a7e3ff;
+    }
+
+    h1 {
+        font-size: 2rem;
+        margin-top: 20px;
+    }
+
+    .theme-selector {
+        margin: 15px 0;
+        padding: 10px;
+        font-size: 1rem;
+        border-radius: 10px;
+    }
+
+    .app-buttons {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+        padding: 20px;
+    }
+
+    .app-btn {
+        background: var(--card);
+        padding: 15px 25px;
+        border-radius: 20px;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        font-size: 1rem;
+        border: 2px solid var(--accent);
+        cursor: pointer;
+        transition: 0.2s;
+    }
+
+    .app-btn:hover {
+        transform: scale(1.1);
+        background: var(--accent);
+        color: #fff;
+    }
+
+    .mockup-box {
+        width: 90%;
+        max-width: 400px;
+        background: var(--card);
+        border-radius: 20px;
+        padding: 20px;
+        margin: 20px auto;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+</style>
+</head>
+
+<body class="cinnamoroll">
+
+<h1>Sanrio Social Hub</h1>
+
+<select id="theme" class="theme-selector">
+    <option value="cinnamoroll">Cinnamoroll</option>
+    <option value="kuromi">Kuromi</option>
+    <option value="melody">My Melody</option>
+    <option value="kerropi">Kerropi</option>
+    <option value="pompompurin">Pompompurin</option>
+    <option value="hellokitty">Hello Kitty</option>
+    <option value="pochacco">Pochacco</option>
+</select>
+
+<div class="app-buttons">
+    <button class="app-btn" onclick="openMock('Spotify')">Spotify</button>
+    <button class="app-btn" onclick="openMock('Pinterest')">Pinterest</button>
+    <button class="app-btn" onclick="openMock('Messenger')">Messenger</button>
+    <button class="app-btn" onclick="openMock('YouTube')">YouTube</button>
+    <button class="app-btn" onclick="openMock('Instagram')">Instagram</button>
+    <button class="app-btn" onclick="openMock('Twitter')">Twitter</button>
+    <button class="app-btn" onclick="openMock('TikTok')">TikTok</button>
+</div>
+
+<div id="mockup" class="mockup-box" style="display:none;">
+    <h2 id="appTitle"></h2>
+    <p>This is a private mockup version of <span id="appName"></span> for you and your friends only.  
+    This preview does not connect to real servers — it’s just for fun and testing.</p>
+</div>
+
+<script>
+    // Theme switching
+    document.getElementById("theme").addEventListener("change", function() {
+        document.body.className = this.value;
+    });
+
+    // App mockup viewer
+    function openMock(app) {
+        document.getElementById("mockup").style.display = "block";
+        document.getElementById("appTitle").innerText = app + " Mockup";
+        document.getElementById("appName").innerText = app;
+    }
+</script>
+
+</body>
+</html>
